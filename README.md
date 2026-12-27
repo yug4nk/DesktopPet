@@ -15,6 +15,25 @@ Pawtime puts a small dog or cat above your Windows desktop. It wanders, takes na
 
 Click the tray icon or launch Pawtime again to reopen the chooser. One pet appears at a time on the primary screen.
 
+## Run
+
+**Requirements**
+
+- Windows 10 or 11 (64-bit)
+- NET Framework 4.8
+
+**How to run Pawtime**
+
+- Download or clone this repository.
+- Open the repository folder in File Explorer.
+- Open PowerShell in the repository folder and run:
+.\build.cmd
+- Alternatively, double-click the build.cmd file to start the build.
+- Once the build completes successfully, a dist folder will contain the compiled application.
+- Open the dist folder and double-click Pawtime.exe to launch the application.
+- Choose your favourite pet, give it a name, adjust its size and click Bring home.
+- You do not need to build the application again every time you want to use it. Simply launch Pawtime.exe from the dist folder.
+
 ## Set up focus reminders
 
 Focus is off on first launch. Right-click your pet, choose **Focus settings**, and try **Practice run** to learn the countdown without closing anything.
@@ -63,21 +82,3 @@ The script uses the x64 .NET Framework C# compiler and WPF assemblies supplied w
 
 See [the contributor guide](CONTRIBUTING.md) for the source layout, artwork conventions and manual browser tests.
 
-## Run
-
-**Requirements**
-
-- Windows 10 or 11 (64-bit)
-- NET Framework 4.8
-
-**How to run Pawtime**
-
-- Download or clone this repository.
-- Open the repository folder in File Explorer.
-- Open PowerShell in the repository folder and run:
-.\build.cmd
-- Alternatively, double-click the build.cmd file to start the build.
-- Once the build completes successfully, a dist folder will contain the compiled application.
-- Open the dist folder and double-click Pawtime.exe to launch the application.
-- Choose your favourite pet, give it a name, adjust its size and click Bring home.
-- You do not need to build the application again every time you want to use it. Simply launch Pawtime.exe from the dist folder.
