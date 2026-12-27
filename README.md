@@ -66,10 +66,12 @@ See [the contributor guide](CONTRIBUTING.md) for the source layout, artwork conv
 ## Run
 
 **Requirements**
+
 Windows 10 or 11 (64-bit)
 .NET Framework 4.8
 
 **How to run Pawtime**
+
 Download or clone this repository.
 Open the repository folder in File Explorer.
 Open PowerShell in the repository folder and run:
