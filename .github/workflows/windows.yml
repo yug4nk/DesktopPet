@@ -1,0 +1,27 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compile and run offline checks
+        shell: cmd
+        run: build.cmd test
+      - name: Save the Windows executable
+        uses: actions/upload-artifact@v6
+        with:
+          name: Pawtime-windows-x64
+          path: dist/Pawtime.exe
+          if-no-files-found: error

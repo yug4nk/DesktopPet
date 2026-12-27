@@ -1,0 +1,202 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Pawtime" Width="864" Height="608" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" FontFamily="Segoe UI" FontSize="14" Foreground="#292823" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#484641" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Padding" Value="18,9" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="pad" Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="pad" Property="Opacity" Value=".78" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="pad" Property="Opacity" Value=".55" />
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="pad" Property="BorderThickness" Value="1" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="BorderBrush" Value="#DCDCD4" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="box" CornerRadius="10" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}">
+              <ScrollViewer x:Name="PART_ContentHost" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="box" Property="BorderBrush" Value="#C4532C" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style x:Key="small" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#686861" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="head" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="FontSize" Value="31" />
+    </Style>
+    <Style x:Key="label" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,12,0,6" />
+    </Style>
+  </Window.Resources>
+  <Border Background="#FFFEFA" BorderThickness="1" BorderBrush="#DAD8CE" CornerRadius="24" Margin="12">
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="13" ShadowDepth="3" Opacity=".16" />
+    </Border.Effect>
+    <Grid Margin="28,0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="76" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="83" />
+      </Grid.RowDefinitions>
+      <Grid Name="Header">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Border Background="#C64F26" Width="38" Height="38" CornerRadius="13">
+            <Canvas Width="26" Height="24">
+              <Path Fill="White" Data="M4,19 C4,16 9,10 13,10 C17,10 22,16 22,19 C22,25 16,21 13,21 C10,21 4,25 4,19 Z" />
+              <Ellipse Canvas.Left="1" Canvas.Top="6" Width="5" Height="7" Fill="White" />
+              <Ellipse Canvas.Left="7" Canvas.Top="1" Width="5" Height="7" Fill="White" />
+              <Ellipse Canvas.Left="14" Canvas.Top="1" Width="5" Height="7" Fill="White" />
+              <Ellipse Canvas.Left="20" Canvas.Top="6" Width="5" Height="7" Fill="White" />
+            </Canvas>
+          </Border>
+          <TextBlock FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,3">Pawtime</TextBlock>
+        </StackPanel>
+        <Border Background="#F1F0EA" Padding="4" CornerRadius="15" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <Button Name="Pets">My pets</Button>
+            <Button Name="FocusTab">Focus</Button>
+          </StackPanel>
+        </Border>
+        <Button HorizontalAlignment="Right" VerticalAlignment="Center" Name="CloseBtn" FontFamily="Segoe MDL2 Assets" FontSize="14" Padding="12" ToolTip="Close settings"></Button>
+      </Grid>
+      <Grid Grid.Row="1" Name="Gallery">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="490" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid Margin="0,10,20,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="84" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <StackPanel>
+            <TextBlock Style="{StaticResource head}">Choose a companion</TextBlock>
+            <TextBlock Foreground="#65665E" Margin="1,4,0,0">Pick a pet, give them a name, and try a trick.</TextBlock>
+          </StackPanel>
+          <UniformGrid Margin="-5,-5,-5,-5" Grid.Row="1" Rows="2" Columns="3" Name="Cards" />
+        </Grid>
+        <Border Name="Stage" Grid.Column="1" Margin="0,10,0,0" CornerRadius="20">
+          <Grid Margin="22,16">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="24" />
+              <RowDefinition Height="180" />
+              <RowDefinition Height="28" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Name="PreviewTitle" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" />
+            <Grid Grid.Row="1" Background="Transparent" Name="Trick" Cursor="Hand" ToolTip="Click to wave, jump or nap">
+              <Ellipse Width="146" Height="11" Fill="#19000000" VerticalAlignment="Bottom" Margin="0,0,0,5">
+                <Ellipse.Effect>
+                  <BlurEffect Radius="5" />
+                </Ellipse.Effect>
+              </Ellipse>
+              <Image Name="Portrait" RenderOptions.BitmapScalingMode="HighQuality" Width="225" Height="158" VerticalAlignment="Bottom" Margin="0,0,0,8" Stretch="Uniform" />
+            </Grid>
+            <TextBlock Grid.Row="2" Foreground="#6D584C" HorizontalAlignment="Center" FontSize="12" FontWeight="SemiBold">Click me for a trick</TextBlock>
+            <StackPanel Grid.Row="3">
+              <TextBlock Style="{StaticResource label}" Margin="0,4,0,6">Pet name</TextBlock>
+              <TextBox Name="PetName" MaxLength="24" />
+              <Grid Margin="0,14,0,8">
+                <TextBlock FontWeight="SemiBold">Desktop size</TextBlock>
+                <TextBlock HorizontalAlignment="Right" Name="SizeLabel" />
+              </Grid>
+              <Slider Name="PetSize" Minimum="68" Maximum="220" TickFrequency="4" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" Cursor="Hand" />
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+      <Grid Grid.Row="1" Visibility="Collapsed" Name="Rules">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="450" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Margin="0,10,28,0">
+          <TextBlock Style="{StaticResource head}">Focus time</TextBlock>
+          <TextBlock Style="{StaticResource small}" Margin="0,4,0,10">Only listed sites and apps count. Separate entries with commas.</TextBlock>
+          <TextBlock Style="{StaticResource label}" ToolTip="Chrome, Brave, Edge, Firefox, Opera, Opera GX and compatible browsers">Websites in supported browsers</TextBlock>
+          <TextBox Name="Sites" Height="64" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxLength="1500" AcceptsReturn="True" />
+          <TextBlock Style="{StaticResource small}" Margin="0,4,0,0">Use domains like reddit.com or paths like youtube.com/shorts.</TextBlock>
+          <TextBlock Style="{StaticResource label}">Windows apps</TextBlock>
+          <TextBox Name="Apps" MaxLength="400" />
+          <TextBlock Style="{StaticResource small}" Margin="0,4,0,0">Use process names such as Discord.exe or Spotify.exe.</TextBlock>
+          <Grid Margin="0,16,0,0">
+            <TextBlock FontWeight="SemiBold">Time before a nudge</TextBlock>
+            <TextBlock Name="Seconds" HorizontalAlignment="Right" />
+          </Grid>
+          <Slider Name="Delay" Margin="0,7,0,12" Minimum="5" Maximum="300" TickFrequency="5" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" />
+          <StackPanel Orientation="Horizontal">
+            <CheckBox Name="Hours" VerticalAlignment="Center">Only between</CheckBox>
+            <TextBox Name="Start" Width="74" Margin="12,0" MaxLength="5" />
+            <TextBlock VerticalAlignment="Center">and</TextBlock>
+            <TextBox Name="End" Width="74" Margin="12,0" MaxLength="5" />
+            <TextBlock VerticalAlignment="Center" Style="{StaticResource small}">24-hour</TextBlock>
+          </StackPanel>
+        </StackPanel>
+        <Border Grid.Column="1" Background="#EFF4EB" CornerRadius="20" Margin="0,10,0,0" Padding="23,20">
+          <StackPanel>
+            <CheckBox Name="Enabled" FontSize="17">Enable focus mode</CheckBox>
+            <TextBlock Style="{StaticResource small}" Margin="0,8,0,15">Checks the active app and supported browser address locally, including private windows.</TextBlock>
+            <CheckBox Name="Act">Close tabs and minimize apps</CheckBox>
+            <TextBlock Style="{StaticResource small}" Margin="0,8,0,14">Leave this off for reminders only. Closing a tab can discard unsaved work. Catch your pet before the paw lands for 70 more seconds.</TextBlock>
+            <Border Height="1" Background="#D5DFD0" Margin="0,0,0,12" />
+            <StackPanel Orientation="Horizontal">
+              <Image Name="SmallPet" Width="66" Height="74" RenderOptions.BitmapScalingMode="HighQuality" />
+              <StackPanel VerticalAlignment="Center" Margin="14,0,0,0">
+                <TextBlock FontSize="16" FontWeight="Bold" Name="Count" />
+                <TextBlock Style="{StaticResource small}">Nudges today</TextBlock>
+              </StackPanel>
+            </StackPanel>
+            <Button Name="Practice" Margin="0,13,0,8" Background="White">Try a practice run</Button>
+            <TextBlock Style="{StaticResource small}" TextAlignment="Center">Practice leaves all windows open.</TextBlock>
+          </StackPanel>
+        </Border>
+      </Grid>
+      <Grid Grid.Row="2">
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock FontWeight="SemiBold" Name="Hint">Click to nap or wake up. Drag to move.</TextBlock>
+          <TextBlock Style="{StaticResource small}" Margin="0,3,0,0" Name="Hint2">Right-click your pet for settings and a break.</TextBlock>
+        </StackPanel>
+        <Button HorizontalAlignment="Right" Name="Save" FontSize="16" Background="#BA4922" Foreground="White" VerticalAlignment="Center" Height="47" MinWidth="240" MaxWidth="322">Bring home</Button>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>
