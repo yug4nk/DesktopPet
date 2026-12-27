@@ -72,12 +72,12 @@ Windows 10 or 11 (64-bit)
 
 **How to run Pawtime**
 
-Download or clone this repository.
-Open the repository folder in File Explorer.
-Open PowerShell in the repository folder and run:
+- Download or clone this repository.
+- Open the repository folder in File Explorer.
+- Open PowerShell in the repository folder and run:
 .\build.cmd
-Alternatively, double-click the build.cmd file to start the build.
-Once the build completes successfully, a dist folder will contain the compiled application.
-Open the dist folder and double-click Pawtime.exe to launch the application.
-Choose your favourite pet, give it a name, adjust its size and click Bring home.
-You do not need to build the application again every time you want to use it. Simply launch Pawtime.exe from the dist folder.
+- Alternatively, double-click the build.cmd file to start the build.
+- Once the build completes successfully, a dist folder will contain the compiled application.
+- Open the dist folder and double-click Pawtime.exe to launch the application.
+- Choose your favourite pet, give it a name, adjust its size and click Bring home.
+- You do not need to build the application again every time you want to use it. Simply launch Pawtime.exe from the dist folder.
