@@ -67,8 +67,8 @@ See [the contributor guide](CONTRIBUTING.md) for the source layout, artwork conv
 
 **Requirements**
 
-Windows 10 or 11 (64-bit)
-.NET Framework 4.8
+- Windows 10 or 11 (64-bit)
+- NET Framework 4.8
 
 **How to run Pawtime**
 
