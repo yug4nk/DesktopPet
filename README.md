@@ -62,3 +62,20 @@ From a Windows PowerShell prompt at the repository root, run the command you nee
 The script uses the x64 .NET Framework C# compiler and WPF assemblies supplied with Windows. All 48 pet poses are embedded in the executable. No NuGet restore is required. Tests use a separate folder under `dist` and leave your browser tabs alone.
 
 See [the contributor guide](CONTRIBUTING.md) for the source layout, artwork conventions and manual browser tests.
+
+## Run
+
+**Requirements**
+Windows 10 or 11 (64-bit)
+.NET Framework 4.8
+
+**How to run Pawtime**
+Download or clone this repository.
+Open the repository folder in File Explorer.
+Open PowerShell in the repository folder and run:
+.\build.cmd
+Alternatively, double-click the build.cmd file to start the build.
+Once the build completes successfully, a dist folder will contain the compiled application.
+Open the dist folder and double-click Pawtime.exe to launch the application.
+Choose your favourite pet, give it a name, adjust its size and click Bring home.
+You do not need to build the application again every time you want to use it. Simply launch Pawtime.exe from the dist folder.
